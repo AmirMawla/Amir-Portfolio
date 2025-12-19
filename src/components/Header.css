@@ -1,0 +1,100 @@
+.mobile-menu-btn {
+  display: none;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+}
+
+/* Enhanced navigation items styling */
+.nav-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #129990, transparent);
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover::before {
+  width: 80%;
+}
+
+.nav-item span {
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.3px;
+}
+
+[data-theme='dark'] .nav-item:hover {
+  color: #129990 !important;
+  text-shadow: 0 0 10px rgba(18, 153, 144, 0.5);
+}
+
+[data-theme='light'] .nav-item:hover {
+  color: #129990 !important;
+}
+
+/* Ensure logo has transparent background - matches site background */
+.ant-layout-header img,
+.ant-layout-header .header-logo {
+  background: transparent !important;
+  background-color: transparent !important;
+  mix-blend-mode: normal;
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure logo container has no background */
+.ant-layout-header > div > div:first-child {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+[data-theme='dark'] .ant-layout-header img,
+[data-theme='dark'] .ant-layout-header .header-logo {
+  background: transparent !important;
+  background-color: transparent !important;
+  filter: brightness(1);
+  mix-blend-mode: normal;
+}
+
+[data-theme='dark'] .ant-layout-header > div > div:first-child {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Ensure header border spans full width */
+.ant-layout-header {
+  width: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Ensure header container works on mobile */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block !important;
+  }
+  
+  .desktop-nav {
+    display: none !important;
+  }
+  
+  /* On mobile, header container should be full width */
+  .ant-layout-header > div {
+    max-width: 100% !important;
+    padding: 0 16px !important;
+  }
+} 

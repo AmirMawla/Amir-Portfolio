@@ -1,0 +1,102 @@
+.theme-toggle {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #129990;
+  box-shadow: 0 4px 15px rgba(18, 153, 144, 0.4);
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.theme-toggle:hover {
+  box-shadow: 0 6px 25px rgba(18, 153, 144, 0.6);
+  transform: translateY(-2px);
+}
+
+.theme-toggle-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.theme-icon {
+  position: absolute;
+  font-size: 17px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.theme-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Dark mode specific styles */
+.theme-toggle.dark {
+  background: #129990;
+  box-shadow: 
+    0 4px 20px rgba(18, 153, 144, 0.5),
+    0 0 30px rgba(18, 153, 144, 0.3);
+}
+
+.theme-toggle.dark:hover {
+  box-shadow: 
+    0 6px 30px rgba(18, 153, 144, 0.7),
+    0 0 40px rgba(18, 153, 144, 0.4);
+}
+
+.theme-toggle.dark .theme-glow {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+}
+
+/* Light mode specific styles */
+.theme-toggle.light {
+  background: #129990;
+  box-shadow: 
+    0 4px 20px rgba(18, 153, 144, 0.4),
+    0 0 25px rgba(18, 153, 144, 0.2),
+    inset 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+.theme-toggle.light:hover {
+  box-shadow: 
+    0 6px 30px rgba(18, 153, 144, 0.6),
+    0 0 35px rgba(18, 153, 144, 0.3),
+    inset 0 2px 10px rgba(255, 255, 255, 0.25);
+}
+
+.theme-toggle.light .theme-glow {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+}
+
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .theme-icon {
+    font-size: 15px;
+  }
+}
+
